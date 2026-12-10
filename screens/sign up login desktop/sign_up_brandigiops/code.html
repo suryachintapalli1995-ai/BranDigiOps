@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BranDigiOps — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#630ED4',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7C3AED',
+        'primary-container': '#7C3AED',
+        'secondary': '#006C4A',
+        'accent': '#CCC3D8',
+        'neutral': '#FDF7FF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1831',
+        'on-surface-variant': '#4A4455',
+        'surface-dim': '#F8F1FF',
+        'surface-container': '#F2EAFF',
+        'background': '#FDF7FF',
+        'text-primary': '#1E1831',
+        'text-secondary': '#4A4455',
+        'text-muted': '#7B7487',
+        'border': '#CCC3D8',
+        'outline': '#CCC3D8',
+        'border-subtle': '#E9DEF4',
+        'brand-header': '#130D26',
+        'error': '#BA1A1A',
+        'success': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'standard': '250ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'ease-out',
+        'standard': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-background text-text-primary font-body text-body-md antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Auth Top Bar -->
+  <header class="bg-brand-header border-b border-border/20 text-on-primary h-14 px-lg flex items-center justify-between shrink-0">
+    <a href="../auth-signin-desktop/SignInDesktop.html" class="flex items-center gap-sm shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrANrEKW3ksLT3nA9-bbCF17YfQDXUskNqDs8ld5RZnPUCuwo9rItoEgHT0d03JfOtnoI84rSPArFxfb5hoeLScwEVyJKivQDUn2Hiu3YqOFQTcCWg2xGa8Hs1vchAFM0PwrNUlNTMZLmhEJeVHqAHg2tREA-b3AGnbcYFV6RWVkLcoA4mjQaTKZkMr8_eY5ojJE2Gp_b3QCeHt1C6mpyjkYW3M65KF-mMJ4-egjBwc2UblT_8y1fhetkck" alt="BranDigiOps" class="h-7 w-auto object-contain">
+    </a>
+    <div class="flex items-center gap-md">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-accent">Already have an account?</span>
+      <a href="../auth-signin-desktop/SignInDesktop.html" class="px-md py-xs rounded-lg border border-accent/40 hover:bg-primary-hover text-on-primary font-label text-body-sm font-medium transition-colors duration-fast">
+        <span data-design-text-token="body-sm">Sign In</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Centered Card -->
+  <main class="flex-1 flex items-center justify-center p-lg">
+    <section class="w-full max-w-lg bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col gap-lg">
+      <!-- Form View -->
+      <div id="signup-view" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary text-balance">Create your workspace</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+            Enter your work email and company website. We&#39;ll send a verification link to set your password.
+          </p>
+        </div>
+
+        <form id="signup-form" class="flex flex-col gap-md" novalidate>
+          <!-- Work Email ID -->
+          <div class="flex flex-col gap-xs">
+            <label for="email-input" data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Work Email ID</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-text-muted pointer-events-none" style="font-size: 18px;">mail</span>
+              <input id="email-input" type="email" value="nikhil@sparrl.com" placeholder="satish@brandigiops.com" class="w-full bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-text-primary rounded-lg pl-10 pr-md py-sm font-body text-body-sm" required>
+            </div>
+          </div>
+
+          <!-- Company Website (auto-loaded from email domain, editable, or optional) -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="website-input" data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary">Company Website</label>
+              <span id="domain-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-surface-container px-sm py-xs rounded-full">Auto-loaded from email</span>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-text-muted pointer-events-none" style="font-size: 18px;">language</span>
+              <input id="website-input" type="text" value="sparrl.com" placeholder="e.g. sparrelectronics.com" class="w-full bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-text-primary rounded-lg pl-10 pr-md py-sm font-body text-body-sm">
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">
+              Modify if your website differs from your email domain (e.g. sparrl.com to sparrelectronics.com).
+            </p>
+            <label class="inline-flex items-center gap-sm cursor-pointer pt-xs">
+              <input id="no-website-checkbox" type="checkbox" class="rounded border-border text-primary focus:ring-primary/30">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">My company doesn&#39;t have a website</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-sm bg-primary hover:bg-primary-hover text-on-primary rounded-lg px-lg py-sm font-label text-body-md font-medium transition-colors duration-fast">
+            <span class="material-symbols-outlined" style="font-size: 18px;">mark_email_read</span>
+            <span data-design-text-token="body-md">Send Verification Email</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Check Your Inbox View (shown after submitting) -->
+      <div id="email-sent-view" class="hidden flex-col gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 26px;">mark_email_unread</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Check your inbox</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+              We sent a verification link to <strong id="sent-email-target" class="text-text-primary">nikhil@sparrl.com</strong>. Click the link in that email to set your password.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-md rounded-lg bg-surface-dim border border-border-subtle flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Verification link preview</span>
+          <a href="../auth-set-password-desktop/SetPasswordDesktop.html" class="w-full inline-flex items-center justify-center gap-sm bg-primary hover:bg-primary-hover text-on-primary rounded-lg px-lg py-sm font-label text-body-md font-medium transition-colors duration-fast">
+            <span data-design-text-token="body-md">Open Verification Link &amp; Set Password</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+          </a>
+        </div>
+
+        <button type="button" id="edit-details-btn" class="self-start inline-flex items-center gap-xs font-label text-body-sm font-medium text-primary hover:text-primary-hover">
+          <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+          <span data-design-text-token="body-sm">Edit email or website</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const emailInput = document.getElementById('email-input');
+      const websiteInput = document.getElementById('website-input');
+      const domainBadge = document.getElementById('domain-badge');
+      const noWebsiteCheckbox = document.getElementById('no-website-checkbox');
+      const signupForm = document.getElementById('signup-form');
+      const signupView = document.getElementById('signup-view');
+      const emailSentView = document.getElementById('email-sent-view');
+      const sentEmailTarget = document.getElementById('sent-email-target');
+      const editDetailsBtn = document.getElementById('edit-details-btn');
+
+      function extractDomain(email) {
+        const parts = (email || '').trim().split('@');
+        return parts.length === 2 && parts[1] ? parts[1].toLowerCase() : '';
+      }
+
+      emailInput.addEventListener('input', function () {
+        if (!noWebsiteCheckbox.checked) {
+          websiteInput.value = extractDomain(emailInput.value);
+        }
+      });
+
+      noWebsiteCheckbox.addEventListener('change', function () {
+        if (noWebsiteCheckbox.checked) {
+          websiteInput.value = '';
+          websiteInput.disabled = true;
+          websiteInput.classList.add('bg-surface-dim', 'text-text-muted');
+          domainBadge.classList.add('hidden');
+        } else {
+          websiteInput.disabled = false;
+          websiteInput.classList.remove('bg-surface-dim', 'text-text-muted');
+          websiteInput.value = extractDomain(emailInput.value);
+          domainBadge.classList.remove('hidden');
+        }
+      });
+
+      signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim() || 'nikhil@sparrl.com';
+        sentEmailTarget.textContent = email;
+        signupView.classList.add('hidden');
+        emailSentView.classList.remove('hidden');
+        emailSentView.classList.add('flex');
+      });
+
+      editDetailsBtn.addEventListener('click', function () {
+        emailSentView.classList.add('hidden');
+        emailSentView.classList.remove('flex');
+        signupView.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

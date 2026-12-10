@@ -1,0 +1,765 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BranDigiOps — My Profile &amp; Users</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-fixed-variant": "#7D3D00",
+          "on-error": "#ffffff",
+          "on-secondary-fixed": "#002114",
+          "outline": "#7B7487",
+          "surface-container-lowest": "#ffffff",
+          "surface-dim": "#DFD5F8",
+          "on-primary-container": "#EDE0FF",
+          "on-surface": "#1E1831",
+          "on-surface-variant": "#4A4455",
+          "secondary-fixed-dim": "#68DBA9",
+          "on-tertiary-container": "#FFE0CD",
+          "surface": "#FDF7FF",
+          "surface-container-low": "#F8F1FF",
+          "secondary-fixed": "#82F5C1",
+          "surface-variant": "#E9DEF4",
+          "primary-container": "#7C3AED",
+          "primary-fixed": "#EADDFF",
+          "surface-container-highest": "#E8DEFF",
+          "tertiary-container": "#A15100",
+          "inverse-surface": "#130D26",
+          "outline-variant": "#CCC3D8",
+          "on-primary-fixed": "#25005A",
+          "on-error-container": "#93000a",
+          "background": "#FDF7FF",
+          "tertiary-fixed-dim": "#FFB784",
+          "surface-container": "#F2EAFF",
+          "surface-bright": "#FDF7FF",
+          "surface-tint": "#7C3AED",
+          "tertiary": "#7D3D00",
+          "inverse-primary": "#D2BBFF",
+          "on-primary": "#ffffff",
+          "error": "#BA1A1A",
+          "on-tertiary-fixed": "#301400",
+          "secondary-container": "#82F5C1",
+          "primary-fixed-dim": "#D2BBFF",
+          "on-tertiary": "#ffffff",
+          "on-background": "#1E1831",
+          "secondary": "#006C4A",
+          "primary": "#630ED4",
+          "error-container": "#FFDAD6",
+          "on-primary-fixed-variant": "#5A00C6",
+          "inverse-on-surface": "#F5EEFF",
+          "on-secondary-fixed-variant": "#005137",
+          "on-secondary": "#ffffff",
+          "surface-container-high": "#EDE4FF",
+          "on-secondary-container": "#00714E",
+          "tertiary-fixed": "#FFDCC6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem"
+        },
+        "fontFamily": {
+          "body-md": ["Plus Jakarta Sans", "sans-serif"],
+          "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+          "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+          "mono-metric": ["JetBrains Mono", "monospace"],
+          "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+          "title-md": ["Space Grotesk", "sans-serif"],
+          "headline-md": ["Space Grotesk", "sans-serif"],
+          "headline-lg": ["Space Grotesk", "sans-serif"],
+          "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+          "headline-sm": ["Space Grotesk", "sans-serif"],
+          "mono-trace": ["JetBrains Mono", "monospace"]
+        },
+        "fontSize": {
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+          "mono-metric": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+          "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "title-md": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+          "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+          "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "mono-trace": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    font-size: 20px;
+  }
+  .icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CCC3D8; border-radius: 9999px; }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- TopNavBar (BranDigiOps Obsidian Header) -->
+  <header class="bg-inverse-surface border-b border-white/10 text-white flex justify-between items-center w-full px-6 h-14 shrink-0 sticky top-0 z-30">
+    <div class="flex items-center gap-6">
+      <a class="flex items-center shrink-0" href="../57309aea4c4f46238381b590b0c5d938/index.html">
+        <img alt="BranDigiOps — Growth Intelligence Suite" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDHlPgeqnFBrmJ7mhhhqz8uXn_lO3w-4TecxqOSQArouf-Uc3bkrcEkif9E8oSoMsTaPvJeObM6JSh_MDmHYpERyyX8iQiVtsb8IqXG8BZMR7XeLVvpk-MfDndwL1Pls47aAE8jAnsbV-bLyswnFHdz2oMdlEwVgWfEbVrjf_tEPsYq3WyLwAHe19oN3JCIg9CuOj2aXxjFbJoZfmTer5hXdP2eFyzq2ZvVIesdEFeKlS0H2opXeTGRrP0">
+      </a>
+      <div class="h-4 w-px bg-white/15"></div>
+      <nav class="hidden md:flex items-center gap-4">
+        <a class="text-white/75 hover:text-white font-body-sm text-body-sm font-medium transition-colors duration-150" href="../57309aea4c4f46238381b590b0c5d938/index.html">Fintech Q3 ABM</a>
+        <span class="text-white/30">/</span>
+        <span class="text-inverse-primary font-semibold border-b-2 border-primary-container pb-1 font-body-sm text-body-sm font-medium">My Profile</span>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/20 border border-secondary-fixed/30" id="agent-status-pill">
+        <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+        <span class="font-body-sm text-body-sm font-medium text-secondary-fixed" id="agent-status-text">4 Agents Running</span>
+      </div>
+      <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-error/20 hover:bg-error/30 text-error-container font-body-sm text-body-sm font-medium border border-error/40 transition-colors duration-150" id="pause-all-btn" type="button">
+        <span class="material-symbols-outlined" style="font-size: 16px;">pause_circle</span>
+        <span id="pause-all-label">Pause All Agents</span>
+      </button>
+      <div class="h-4 w-px bg-white/15 mx-1"></div>
+      <button aria-label="Notifications" class="p-1.5 rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-colors duration-150 relative" type="button">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+      </button>
+      <a aria-label="My Profile" class="p-1.5 rounded-lg bg-white/15 text-white transition-colors duration-150" href="#">
+        <span class="material-symbols-outlined icon-filled">settings</span>
+      </a>
+      <div class="flex items-center gap-2.5 pl-2.5 border-l border-white/15 ml-1">
+        <img alt="Satish Asapu profile avatar" class="w-8 h-8 rounded-full object-cover border border-white/25 shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrB2MisYFHTun6M4rIaQ88wE-ceCeuz0V_p01J72g6PqQHo40h20WZHdl0XEDsufT4BXy2Zadgsw1NWFpkEarq36Mfg3EKXNFDFNLEcRSdRr5H4QMVKvc8QD__V7ts2Zera37Np49EU77nUIJCZ6ESaeAQ1HkCt-t_zWp8YZQG7P_iuz6_n_c7W2NTCxk8R7AsIypmsZM4FwvTuc6Y3CFDbK--m2QegO9OSNUF47WHG0gCfPxadu_Fu2a4yS1cGsl4Biaol38EygTh08rPpvto5MdXJMvEz0poirEMTqJzB4sgLQqeRHe9hBjTIi">
+        <div class="hidden lg:flex flex-col leading-tight">
+          <span class="font-label-sm text-label-sm text-white font-medium">Satish</span>
+          <span class="font-mono-trace text-mono-trace text-white/70">satish@brandigiops.com</span>
+        </div>
+        <a href="../auth-signin-desktop/SignInDesktop.html" title="Sign Out" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined" style="font-size: 15px;">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="flex flex-1 min-h-0">
+    <!-- Compact 64px Left Icon-Rail -->
+    <aside class="w-16 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center justify-between py-4 z-20">
+      <div class="flex flex-col items-center gap-3 w-full">
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="../57309aea4c4f46238381b590b0c5d938/index.html" title="Command Center">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Command Center</span>
+        </a>
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="../c5cfdbe23c894c068addee44a1e86d2f/index.html" title="Strategy &amp; Radar">
+          <span class="material-symbols-outlined">radar</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Strategy &amp; Radar</span>
+        </a>
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="../9c7bbb65ebe44a798f44998f44be6f74/index.html" title="Content Studio">
+          <span class="material-symbols-outlined">edit_note</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Content Studio</span>
+        </a>
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="../834bf94809db414fbbd9c17b3006258d/index.html" title="Lead Engine">
+          <span class="material-symbols-outlined">group_add</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Lead Engine</span>
+        </a>
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="../4077ed74cc7a461ba3cbf20feea48806/index.html" title="Traction &amp; Attribution">
+          <span class="material-symbols-outlined">analytics</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Traction &amp; Attribution</span>
+        </a>
+      </div>
+      <div class="flex flex-col items-center gap-2 w-full">
+        <button class="group relative flex items-center justify-center w-10 h-10 rounded-xl text-error hover:bg-error-container/50 transition-colors duration-150" id="rail-pause-btn" title="Pause All Agents" type="button">
+          <span class="material-symbols-outlined">pause_circle</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">Pause All Agents</span>
+        </button>
+        <a class="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-primary-fixed text-primary border border-primary/20 transition-colors duration-150" href="#" title="My Profile &amp; Users">
+          <span class="material-symbols-outlined icon-filled">manage_accounts</span>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute left-full ml-2.5 px-2.5 py-1 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap shadow-md z-30">My Profile &amp; Users</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 bg-surface p-6 lg:p-8 flex flex-col gap-6 max-w-6xl mx-auto w-full">
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline-md text-headline-md text-on-surface">My Profile</h1>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Manage your account, subscription plan, business details, and team access.</p>
+        </div>
+        <div id="toast-banner" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-secondary-container text-on-secondary-container font-body-sm text-body-sm font-medium border border-secondary/20">
+          <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+          <span id="toast-text">Changes saved</span>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Profile & Subscription + Basic Information -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Account & Subscription Card (4 cols) -->
+        <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5 shadow-sm" id="profile-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <img alt="Satish Asapu" class="w-14 h-14 rounded-full object-cover border-2 border-primary-fixed shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrB2MisYFHTun6M4rIaQ88wE-ceCeuz0V_p01J72g6PqQHo40h20WZHdl0XEDsufT4BXy2Zadgsw1NWFpkEarq36Mfg3EKXNFDFNLEcRSdRr5H4QMVKvc8QD__V7ts2Zera37Np49EU77nUIJCZ6ESaeAQ1HkCt-t_zWp8YZQG7P_iuz6_n_c7W2NTCxk8R7AsIypmsZM4FwvTuc6Y3CFDbK--m2QegO9OSNUF47WHG0gCfPxadu_Fu2a4yS1cGsl4Biaol38EygTh08rPpvto5MdXJMvEz0poirEMTqJzB4sgLQqeRHe9hBjTIi">
+              <div>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface" id="profile-name-display">Satish Asapu</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="profile-email-display">satish@brandigiops.com</p>
+                <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Workspace Owner</span>
+              </div>
+            </div>
+            <button aria-label="Edit Account Profile" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-150" id="edit-profile-btn" title="Edit Profile" type="button">
+              <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+            </button>
+          </div>
+
+          <!-- View Mode: Account & Subscription -->
+          <div class="flex flex-col gap-4" id="profile-view">
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/60">
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Phone</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="profile-phone-display">+91 99022 17765</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Primary Website</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="profile-website-display">brandigiops.com</span>
+              </div>
+            </div>
+
+            <!-- Subscription Type Block inside Profile -->
+            <div class="bg-surface-container-low border border-primary/20 rounded-xl p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary icon-filled" style="font-size: 20px;">workspace_premium</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Subscription Type</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Active</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <div class="font-title-lg text-title-lg text-on-surface" id="sub-plan-display">Growth Pro — Annual</div>
+                  <div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">All 5 AI Growth Agents + Team Access</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-headline-sm text-headline-sm font-mono-metric text-primary">$149</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">/mo</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2.5 border-t border-outline-variant/60">
+                <div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant block">Team Seats</span>
+                  <span class="font-mono-metric text-mono-metric text-on-surface font-medium" id="sub-seats-display">4 / 10 used</span>
+                </div>
+                <div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant block">Renewal Date</span>
+                  <span class="font-mono-metric text-mono-metric text-on-surface font-medium">Jan 15, 2027</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Edit Mode: Account Profile -->
+          <form class="hidden flex-col gap-3.5 pt-4 border-t border-outline-variant/60" id="profile-edit-form">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="edit-profile-name">Full Name</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="edit-profile-name" type="text" value="Satish Asapu">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="edit-profile-email">Work Email</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="edit-profile-email" type="email" value="satish@brandigiops.com">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="edit-profile-phone">Phone</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="edit-profile-phone" type="text" value="+91 99022 17765">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="edit-profile-website">Website</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="edit-profile-website" type="text" value="brandigiops.com">
+              </div>
+            </div>
+            <div>
+              <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="edit-sub-plan">Subscription Plan</label>
+              <select class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="edit-sub-plan">
+                <option value="Starter — Monthly">Starter — Monthly ($49/mo)</option>
+                <option selected value="Growth Pro — Annual">Growth Pro — Annual ($149/mo)</option>
+                <option value="Enterprise — Custom">Enterprise — Custom ($399/mo)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button class="px-3.5 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors" id="cancel-profile-btn" type="button">Cancel</button>
+              <button class="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium transition-colors" type="submit">Save Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Basic Information Card (7 cols) — Inline Editable like screenshot -->
+        <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5 shadow-sm" id="basic-info-card">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-on-surface" style="font-size: 22px;">settings</span>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface">Basic Information</h2>
+            </div>
+            <button aria-label="Edit Basic Information" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-150" id="edit-basic-btn" title="Edit Basic Information" type="button">
+              <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+            </button>
+          </div>
+
+          <!-- View Mode -->
+          <div class="flex flex-col gap-4" id="basic-info-view">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Business Name</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="bi-business-name">BranDigiOps Marketing</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Owner Name</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="bi-owner-name">Satish Asapu</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Category</span>
+                <span class="inline-block mt-1 px-3 py-0.5 rounded-full border border-outline-variant bg-surface-container-low font-label-sm text-label-sm text-on-surface" id="bi-category">Digital marketing services</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Identification Type</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="bi-id-type">GST</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Identification Number</span>
+                <span class="font-mono-metric text-mono-metric text-on-surface mt-0.5 block" id="bi-id-number">29AGTPK1561B1ZC</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">WhatsApp Number</span>
+                <span class="font-mono-metric text-mono-metric text-on-surface mt-0.5 block" id="bi-whatsapp">9902217765</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Business Type</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="bi-business-type">Global Startup</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="font-label-sm text-label-sm text-on-surface-variant block">Core Business Description</span>
+              <p class="font-body-sm text-body-sm text-on-surface mt-1 leading-relaxed text-pretty" id="bi-description">BranDigiOps Marketing is a digital marketing company offering AI-powered marketing solutions to help businesses grow online. We specialize in SEO, social media marketing, content marketing, paid advertising, lead generation, and digital strategy. Our goal is to strengthen brands, reach the right audience, improve online visibility, and drive measurable business growth.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-2 border-t border-outline-variant/60 items-center">
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1.5">Business Logo</span>
+                <div class="inline-flex items-center px-3 py-1.5 rounded-lg border border-outline-variant bg-inverse-surface">
+                  <img alt="BranDigiOps Business Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDHlPgeqnFBrmJ7mhhhqz8uXn_lO3w-4TecxqOSQArouf-Uc3bkrcEkif9E8oSoMsTaPvJeObM6JSh_MDmHYpERyyX8iQiVtsb8IqXG8BZMR7XeLVvpk-MfDndwL1Pls47aAE8jAnsbV-bLyswnFHdz2oMdlEwVgWfEbVrjf_tEPsYq3WyLwAHe19oN3JCIg9CuOj2aXxjFbJoZfmTer5hXdP2eFyzq2ZvVIesdEFeKlS0H2opXeTGRrP0">
+                </div>
+              </div>
+              <div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Business Owner</span>
+                <span class="font-body-md text-body-md text-on-surface font-medium mt-0.5 block" id="bi-business-owner">Satish Asapu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Edit Mode -->
+          <form class="hidden flex-col gap-4" id="basic-info-edit-form">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-business-name">Business Name</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-business-name" type="text" value="BranDigiOps Marketing">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-owner-name">Owner Name</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-owner-name" type="text" value="Satish Asapu">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-category">Category</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-category" type="text" value="Digital marketing services">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-id-type">Identification Type</label>
+                <select class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-id-type">
+                  <option selected value="GST">GST</option>
+                  <option value="EIN">EIN</option>
+                  <option value="PAN">PAN</option>
+                  <option value="VAT">VAT</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-id-number">Identification Number</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-mono-metric text-mono-metric text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-id-number" type="text" value="29AGTPK1561B1ZC">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-whatsapp">WhatsApp Number</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-mono-metric text-mono-metric text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-whatsapp" type="text" value="9902217765">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-business-type">Business Type</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-business-type" type="text" value="Global Startup">
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-business-owner">Business Owner</label>
+                <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-business-owner" type="text" value="Satish Asapu">
+              </div>
+            </div>
+            <div>
+              <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="in-description">Core Business Description</label>
+              <textarea class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="in-description" rows="3">BranDigiOps Marketing is a digital marketing company offering AI-powered marketing solutions to help businesses grow online. We specialize in SEO, social media marketing, content marketing, paid advertising, lead generation, and digital strategy. Our goal is to strengthen brands, reach the right audience, improve online visibility, and drive measurable business growth.</textarea>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button class="px-3.5 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-body-sm text-body-sm font-medium transition-colors" id="cancel-basic-btn" type="button">Cancel</button>
+              <button class="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium transition-colors" type="submit">Save Changes</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- SECTION 2: My Users (Add / Modify / Delete + Email Invite & Verification) -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5 shadow-sm" id="my-users-section">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary" style="font-size: 22px;">group</span>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface">My Users</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono-trace text-mono-trace" id="users-count-badge">4 of 10 seats</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Invite team members by email ID. They verify their email and set their own password on first sign-in.</p>
+          </div>
+          <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium transition-colors duration-150" id="toggle-invite-btn" type="button">
+            <span class="material-symbols-outlined" style="font-size: 18px;">person_add</span>
+            <span>Invite User</span>
+          </button>
+        </div>
+
+        <!-- Inline Invite User Bar -->
+        <form class="hidden bg-surface-container-low border border-primary/25 rounded-xl p-4 flex flex-col gap-3" id="invite-user-form">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary" style="font-size: 18px;">mail</span>
+              <span class="font-title-lg text-title-lg text-on-surface">Send Email Invitation</span>
+            </div>
+            <button aria-label="Close invite form" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface" id="close-invite-btn" type="button">
+              <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-4">
+              <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="invite-name">Full Name</label>
+              <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="invite-name" placeholder="e.g. Priya Sharma" required type="text">
+            </div>
+            <div class="md:col-span-4">
+              <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="invite-email">Email ID</label>
+              <input class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="invite-email" placeholder="priya@brandigiops.com" required type="email">
+            </div>
+            <div class="md:col-span-2">
+              <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="invite-role">Role</label>
+              <select class="w-full rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="invite-role">
+                <option value="Admin">Admin</option>
+                <option selected value="Editor">Editor</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <button class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-medium transition-colors" type="submit">
+                <span class="material-symbols-outlined" style="font-size: 16px;">send</span>
+                <span>Send Invite</span>
+              </button>
+            </div>
+          </div>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">A verification link will be emailed to the user. Clicking it lets them verify their email and set their own password.</p>
+        </form>
+
+        <!-- Users Table (Inline Editable Rows) -->
+        <div class="overflow-x-auto border border-outline-variant rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">User</th>
+                <th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Email ID</th>
+                <th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Role</th>
+                <th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Verification &amp; Password</th>
+                <th class="px-4 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/60" id="users-table-body">
+              <!-- Populated by JS with inline edit/delete/resend -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      toastBanner.classList.add('inline-flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+        toastBanner.classList.remove('inline-flex');
+      }, 3200);
+    }
+
+    // Inline Edit: Account & Subscription Card
+    const editProfileBtn = document.getElementById('edit-profile-btn');
+    const profileView = document.getElementById('profile-view');
+    const profileEditForm = document.getElementById('profile-edit-form');
+    const cancelProfileBtn = document.getElementById('cancel-profile-btn');
+
+    editProfileBtn.addEventListener('click', () => {
+      profileView.classList.toggle('hidden');
+      profileEditForm.classList.toggle('hidden');
+      profileEditForm.classList.toggle('flex');
+    });
+    cancelProfileBtn.addEventListener('click', () => {
+      profileEditForm.classList.add('hidden');
+      profileEditForm.classList.remove('flex');
+      profileView.classList.remove('hidden');
+    });
+    profileEditForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('profile-name-display').textContent = document.getElementById('edit-profile-name').value.trim() || 'Satish Asapu';
+      document.getElementById('profile-email-display').textContent = document.getElementById('edit-profile-email').value.trim() || 'satish@brandigiops.com';
+      document.getElementById('profile-phone-display').textContent = document.getElementById('edit-profile-phone').value.trim() || '+91 99022 17765';
+      document.getElementById('profile-website-display').textContent = document.getElementById('edit-profile-website').value.trim() || 'brandigiops.com';
+      document.getElementById('sub-plan-display').textContent = document.getElementById('edit-sub-plan').value;
+      profileEditForm.classList.add('hidden');
+      profileEditForm.classList.remove('flex');
+      profileView.classList.remove('hidden');
+      showToast('Profile and subscription updated');
+    });
+
+    // Inline Edit: Basic Information Card
+    const editBasicBtn = document.getElementById('edit-basic-btn');
+    const basicView = document.getElementById('basic-info-view');
+    const basicEditForm = document.getElementById('basic-info-edit-form');
+    const cancelBasicBtn = document.getElementById('cancel-basic-btn');
+
+    editBasicBtn.addEventListener('click', () => {
+      basicView.classList.toggle('hidden');
+      basicEditForm.classList.toggle('hidden');
+      basicEditForm.classList.toggle('flex');
+    });
+    cancelBasicBtn.addEventListener('click', () => {
+      basicEditForm.classList.add('hidden');
+      basicEditForm.classList.remove('flex');
+      basicView.classList.remove('hidden');
+    });
+    basicEditForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('bi-business-name').textContent = document.getElementById('in-business-name').value.trim();
+      document.getElementById('bi-owner-name').textContent = document.getElementById('in-owner-name').value.trim();
+      document.getElementById('bi-category').textContent = document.getElementById('in-category').value.trim();
+      document.getElementById('bi-id-type').textContent = document.getElementById('in-id-type').value;
+      document.getElementById('bi-id-number').textContent = document.getElementById('in-id-number').value.trim();
+      document.getElementById('bi-whatsapp').textContent = document.getElementById('in-whatsapp').value.trim();
+      document.getElementById('bi-business-type').textContent = document.getElementById('in-business-type').value.trim();
+      document.getElementById('bi-business-owner').textContent = document.getElementById('in-business-owner').value.trim() || 'N/A';
+      document.getElementById('bi-description').textContent = document.getElementById('in-description').value.trim();
+      basicEditForm.classList.add('hidden');
+      basicEditForm.classList.remove('flex');
+      basicView.classList.remove('hidden');
+      showToast('Basic information updated');
+    });
+
+    // Invite User Toggle
+    const toggleInviteBtn = document.getElementById('toggle-invite-btn');
+    const closeInviteBtn = document.getElementById('close-invite-btn');
+    const inviteForm = document.getElementById('invite-user-form');
+    toggleInviteBtn.addEventListener('click', () => {
+      inviteForm.classList.toggle('hidden');
+      inviteForm.classList.toggle('flex');
+    });
+    closeInviteBtn.addEventListener('click', () => {
+      inviteForm.classList.add('hidden');
+      inviteForm.classList.remove('flex');
+    });
+
+    // Users State & Inline Row Editing
+    let users = [
+      { id: 1, name: 'Satish Asapu', email: 'satish@brandigiops.com', role: 'Owner', verified: true, editing: false },
+      { id: 2, name: 'Ananya Rao', email: 'ananya@brandigiops.com', role: 'Admin', verified: true, editing: false },
+      { id: 3, name: 'Rohan Mehta', email: 'rohan@brandigiops.com', role: 'Editor', verified: true, editing: false },
+      { id: 4, name: 'Kavya Nair', email: 'kavya@brandigiops.com', role: 'Viewer', verified: false, editing: false }
+    ];
+    let nextId = 5;
+
+    function renderUsers() {
+      const tbody = document.getElementById('users-table-body');
+      document.getElementById('users-count-badge').textContent = `${users.length} of 10 seats`;
+      document.getElementById('sub-seats-display').textContent = `${users.length} / 10 used`;
+
+      tbody.innerHTML = users.map(u => {
+        if (u.editing) {
+          return `
+            <tr class="bg-surface-container-low/70">
+              <td class="px-4 py-3">
+                <input type="text" id="row-name-${u.id}" value="${u.name}" class="w-full rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </td>
+              <td class="px-4 py-3">
+                <input type="email" id="row-email-${u.id}" value="${u.email}" class="w-full rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </td>
+              <td class="px-4 py-3">
+                ${u.role === 'Owner'
+                  ? `<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Owner</span>`
+                  : `<select id="row-role-${u.id}" class="rounded-lg border border-outline-variant bg-surface px-2.5 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="Admin" ${u.role === 'Admin' ? 'selected' : ''}>Admin</option>
+                      <option value="Editor" ${u.role === 'Editor' ? 'selected' : ''}>Editor</option>
+                      <option value="Viewer" ${u.role === 'Viewer' ? 'selected' : ''}>Viewer</option>
+                    </select>`
+                }
+              </td>
+              <td class="px-4 py-3">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">${u.verified ? 'Verified • Password Set' : 'Pending Verification'}</span>
+              </td>
+              <td class="px-4 py-3 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="saveUser(${u.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined" style="font-size: 15px;">check</span>
+                    <span>Save</span>
+                  </button>
+                  <button type="button" onclick="cancelEditUser(${u.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-label-sm text-label-sm">
+                    <span>Cancel</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+
+        const statusBadge = u.verified
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+               <span class="material-symbols-outlined" style="font-size: 14px;">verified_user</span>
+               <span>Verified • Password Set</span>
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+               <span class="material-symbols-outlined" style="font-size: 14px;">schedule</span>
+               <span>Pending Verification</span>
+             </span>`;
+
+        const roleBadge = u.role === 'Owner'
+          ? 'bg-primary-fixed text-on-primary-fixed-variant'
+          : 'bg-surface-container text-on-surface';
+
+        return `
+          <tr class="hover:bg-surface-container-low/40 transition-colors">
+            <td class="px-4 py-3.5 font-body-md text-body-md font-medium text-on-surface">${u.name}</td>
+            <td class="px-4 py-3.5 font-mono-trace text-mono-trace text-on-surface-variant">${u.email}</td>
+            <td class="px-4 py-3.5">
+              <span class="px-2.5 py-0.5 rounded-full ${roleBadge} font-label-sm text-label-sm">${u.role}</span>
+            </td>
+            <td class="px-4 py-3.5">${statusBadge}</td>
+            <td class="px-4 py-3.5 text-right">
+              <div class="inline-flex items-center gap-1">
+                ${!u.verified ? `
+                  <button type="button" onclick="resendInvite('${u.email}')" title="Resend verification email" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-primary hover:bg-primary-fixed/50 font-label-sm text-label-sm transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 15px;">mark_email_read</span>
+                    <span>Resend</span>
+                  </button>` : ''}
+                <button type="button" onclick="startEditUser(${u.id})" aria-label="Edit ${u.name}" title="Edit user" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                </button>
+                ${u.role !== 'Owner' ? `
+                  <button type="button" onclick="deleteUser(${u.id})" aria-label="Remove ${u.name}" title="Remove user" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container/60 hover:text-error transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+                  </button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.startEditUser = function(id) {
+      users = users.map(u => ({ ...u, editing: u.id === id }));
+      renderUsers();
+    };
+    window.cancelEditUser = function(id) {
+      users = users.map(u => ({ ...u, editing: false }));
+      renderUsers();
+    };
+    window.saveUser = function(id) {
+      const name = document.getElementById(`row-name-${id}`).value.trim();
+      const email = document.getElementById(`row-email-${id}`).value.trim();
+      const roleEl = document.getElementById(`row-role-${id}`);
+      users = users.map(u => {
+        if (u.id !== id) return u;
+        const emailChanged = email && email !== u.email;
+        return {
+          ...u,
+          name: name || u.name,
+          email: email || u.email,
+          role: roleEl ? roleEl.value : u.role,
+          verified: emailChanged ? false : u.verified,
+          editing: false
+        };
+      });
+      renderUsers();
+      showToast('User details updated');
+    };
+    window.deleteUser = function(id) {
+      const target = users.find(u => u.id === id);
+      users = users.filter(u => u.id !== id);
+      renderUsers();
+      if (target) showToast(`Removed ${target.name} from workspace`);
+    };
+    window.resendInvite = function(email) {
+      showToast(`Verification & set-password link resent to ${email}`);
+    };
+
+    inviteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('invite-name').value.trim();
+      const email = document.getElementById('invite-email').value.trim();
+      const role = document.getElementById('invite-role').value;
+      if (!name || !email) return;
+      users.push({ id: nextId++, name, email, role, verified: false, editing: false });
+      inviteForm.reset();
+      inviteForm.classList.add('hidden');
+      inviteForm.classList.remove('flex');
+      renderUsers();
+      showToast(`Invitation & verification link sent to ${email}`);
+    });
+
+    renderUsers();
+  </script>
+
+
+</body></html>
