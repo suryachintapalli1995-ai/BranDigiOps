@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { signOut } from "@/lib/account-actions";
+import { BrandProfile } from "./brand-profile";
 
 // dover-gain-efficient: profile edits stay in this component until a profile API exists
 
@@ -508,6 +509,8 @@ export function ProfileScreen() {
               )}
             </section>
           </div>
+
+          <BrandProfile onEdit={(section) => setToast(`${section} saved`)} />
 
           <section className="flex flex-col gap-5 rounded-xl border border-outline-variant bg-surface-lowest p-4 shadow-sm md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">

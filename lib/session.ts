@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { parseStore } from "@/lib/auth.mjs";
 
 export type AccountStore = {
-  users: { email: string; website: string; salt: string; hash: string }[];
+  users: { email: string; website: string; salt: string; hash: string; face?: boolean; faceAsk?: boolean; profile?: boolean }[];
   pending?: { email: string; website: string; mode: "signup" | "reset" };
   session?: string;
 };

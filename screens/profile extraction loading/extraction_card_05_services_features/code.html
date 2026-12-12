@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BranDigiOps — AI Profile Extraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-spin { animation: spin 0.9s linear infinite; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#630ED4',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7C3AED',
+        'primary-container': '#7C3AED',
+        'secondary': '#006C4A',
+        'accent': '#CCC3D8',
+        'neutral': '#FDF7FF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1831',
+        'on-surface-variant': '#4A4455',
+        'surface-dim': '#F8F1FF',
+        'surface-container': '#F2EAFF',
+        'background': '#FDF7FF',
+        'text-primary': '#1E1831',
+        'text-secondary': '#4A4455',
+        'text-muted': '#7B7487',
+        'border': '#CCC3D8',
+        'outline': '#CCC3D8',
+        'border-subtle': '#E9DEF4',
+        'brand-header': '#130D26',
+        'error': '#BA1A1A',
+        'success': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'standard': '250ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'ease-out',
+        'standard': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+</head>
+<body class="bg-background text-text-primary font-body text-body-md antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <header class="bg-brand-header border-b border-border/20 text-on-primary h-14 px-lg flex items-center justify-between shrink-0">
+    <a href="../57309aea4c4f46238381b590b0c5d938/index.html" class="flex items-center gap-sm shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1kFcdSJZZ-3XAF27f71jSPAygS_bdQdKvSDubY2w4aaE4766jsh50haVfrD9iJ3B5cda-ZtDjxoQEJUItjgm8TYStslJg-D5KVztA8KcE2yC7Yrtp1skvrrfEsX9tyi4XfhbFdEQYpN5NjcjQ2Vw9yt9n6W-30RQKH3oaUmDKSJqVpiVnFTxhLiQ9Ngby8MdMKzqvou8i_TxeWdHHf0QxYVrCQrElRzoiyMkiFnkofoDdSs2tojz7f4U" alt="BranDigiOps" class="h-7 w-auto object-contain">
+    </a>
+    <div class="flex items-center gap-md">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-accent">satish@brandigiops.com</span>
+      <a href="../57309aea4c4f46238381b590b0c5d938/index.html" class="px-md py-xs rounded-lg border border-accent/40 hover:bg-primary-hover text-on-primary font-label text-body-sm transition-colors duration-fast">
+        <span data-design-text-token="body-sm">Command Center</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-lg max-w-6xl mx-auto w-full flex flex-col gap-md justify-center">
+    <div class="flex flex-wrap items-center justify-between gap-sm">
+      <div>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Generating your Brand Profile</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+          Live extraction from <span class="text-text-primary">https://brandigiops.com/</span> — watch your profile assemble in real time.
+        </p>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button type="button" id="opt1-replay" class="inline-flex items-center gap-xs px-md py-xs rounded-lg border border-border bg-surface hover:bg-surface-container text-text-primary font-label text-body-sm">
+          <span class="material-symbols-outlined" style="font-size: 16px;">refresh</span>
+          <span>Replay Scan</span>
+        </button>
+        <a href="../profile-desktop/MyProfileDesktop.html" class="inline-flex items-center gap-xs px-md py-xs rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-body-sm">
+          <span>Open My Profile</span>
+          <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+      <!-- Left: Compact 12-Section Checklist (5 cols) -->
+      <section class="lg:col-span-5 bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Extraction Queue</span>
+          <span id="opt1-badge" class="px-sm py-xs rounded-full bg-surface-container text-primary font-label text-label-sm tabular-nums">6 / 12</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+          <div id="opt1-bar" class="h-full bg-primary rounded-full" style="width: 50%;"></div>
+        </div>
+        <div id="opt1-list" class="flex flex-col gap-xs pt-xs"></div>
+      </section>
+
+      <!-- Right: Live Assembling Profile Preview (7 cols) -->
+      <section class="lg:col-span-7 bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-border-subtle">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary" style="font-size: 20px;">preview</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Live Profile Preview</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span id="opt1-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Populating cards...</span>
+            <div class="inline-flex items-center gap-1 pl-sm border-l border-border-subtle">
+              <button type="button" id="opt1-prev" aria-label="Previous scanned card" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-md border border-border bg-surface hover:bg-surface-container text-text-primary font-label text-label-sm disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                <span class="material-symbols-outlined" style="font-size: 16px;">chevron_left</span>
+                <span>Prev</span>
+              </button>
+              <span id="opt1-card-pos" class="font-label text-label-sm text-text-secondary px-1 tabular-nums">1 / 6</span>
+              <button type="button" id="opt1-next" aria-label="Next scanned card" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-md border border-border bg-surface hover:bg-surface-container text-text-primary font-label text-label-sm disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                <span>Next</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="opt1-preview" class="flex flex-col gap-sm flex-1">
+          <!-- Single Active Scanned Section Card (Custom Design per Section) -->
+          <div id="opt1-scanned-card" class="flex-1 flex flex-col"></div>
+
+          <div id="opt1-extracting-card" class="hidden border border-primary/40 bg-surface-container rounded-lg p-md flex items-center justify-between gap-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Extracting Next</span>
+              <div id="opt1-extracting-title" class="font-body text-body-sm text-text-primary">My Top 5 Competitors</div>
+            </div>
+            <svg class="w-5 h-5 text-primary loader-spin shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="9" class="opacity-25"></circle>
+              <path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div class="border border-border-subtle border-dashed rounded-lg p-sm flex items-center justify-between gap-sm">
+            <span id="opt1-queued-text" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">All 12 sections extracted and ready. Use Prev / Next to inspect each card.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script data-stitch-original-script="2e11981a889666a5===../../assets/brandigiops-logo.png">
+    (function () {
+      const items = [
+        'Basic Information', 'Business Address', 'Website & Technical Info', 'Business Overview',
+        'Services / Products / Features', 'Pain Keywords', 'My Top 5 Competitors',
+        'Social Media Presence', 'Google My Business', 'SEO Keywords & WatchDog',
+        'Visual DNA & Voice DNA', 'Customer Persona'
+      ];
+
+      function renderSectionBody(idx) {
+        switch (idx) {
+          case 0: // Basic Information
+            return `
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-sm">
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Business Name</span>
+                  <span class="font-body text-body-sm font-semibold text-text-primary">BranDigiOps Marketing</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Owner Name</span>
+                  <span class="font-body text-body-sm font-medium text-text-primary">Satish Asapu</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Category</span>
+                  <span class="inline-block mt-0.5 px-sm py-0.5 rounded-full bg-surface border border-border text-text-primary font-label text-label-sm">Digital marketing services</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Identification Type</span>
+                  <span class="font-body text-body-sm font-medium text-text-primary">GST</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Identification Number</span>
+                  <span class="font-body text-body-sm font-medium text-text-primary">29AGTPK1561B1ZC</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">WhatsApp Number</span>
+                  <span class="font-body text-body-sm font-medium text-text-primary">9902217765</span>
+                </div>
+              </div>
+              <div class="pt-xs border-t border-border-subtle">
+                <span class="font-label text-label-sm text-text-secondary block">Core Business Description</span>
+                <p class="font-body text-body-sm text-text-primary mt-0.5 leading-relaxed">BranDigiOps Marketing is a digital marketing company offering AI-powered marketing solutions to help businesses grow online. We specialize in SEO, social media marketing, content marketing, paid advertising, lead generation, and digital strategy.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-sm pt-xs border-t border-border-subtle items-center">
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Business Type</span>
+                  <span class="font-body text-body-sm font-medium text-text-primary">Global Startup</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block mb-1">Business Logo</span>
+                  <div class="inline-flex items-center px-2 py-1 rounded-md bg-brand-header border border-border">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1kFcdSJZZ-3XAF27f71jSPAygS_bdQdKvSDubY2w4aaE4766jsh50haVfrD9iJ3B5cda-ZtDjxoQEJUItjgm8TYStslJg-D5KVztA8KcE2yC7Yrtp1skvrrfEsX9tyi4XfhbFdEQYpN5NjcjQ2Vw9yt9n6W-30RQKH3oaUmDKSJqVpiVnFTxhLiQ9Ngby8MdMKzqvou8i_TxeWdHHf0QxYVrCQrElRzoiyMkiFnkofoDdSs2tojz7f4U" alt="BranDigiOps" class="h-4 w-auto object-contain">
+                  </div>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Business Owner</span>
+                  <span class="font-body text-body-sm text-text-secondary">N/A</span>
+                </div>
+              </div>`;
+          case 1: // Business Address
+            return `
+              <div class="flex flex-col gap-sm">
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Registered Office Address</span>
+                  <span class="font-headline text-title-lg text-text-primary">Old Madras Road, Vijnapura</span>
+                  <span class="font-body text-body-sm text-text-secondary block mt-0.5">Bengaluru, Karnataka, India</span>
+                </div>
+                <div class="grid grid-cols-3 gap-sm pt-sm border-t border-border-subtle">
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">City</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary">Bengaluru</span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">State</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary">Karnataka</span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">PIN Code</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary">560016</span>
+                  </div>
+                </div>
+              </div>`;
+          case 2: // Website & Technical Info
+            return `
+              <div class="flex flex-col gap-sm">
+                <div class="bg-surface border border-border-subtle rounded-lg p-sm flex items-center justify-between gap-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-text-secondary block">Primary Website</span>
+                    <span class="font-body text-body-md font-semibold text-primary">https://brandigiops.com/</span>
+                  </div>
+                  <span class="px-sm py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm">Verified</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-text-secondary">Hosting Credentials</span>
+                    <span class="font-body text-body-sm text-text-primary">ID: <span class="text-text-secondary">N/A</span></span>
+                    <span class="font-body text-body-sm text-text-primary">Password: <span class="text-text-secondary">••••••••</span></span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-text-secondary">CMS Details</span>
+                    <span class="font-body text-body-sm text-text-primary">Type: <span class="font-medium">wordpress</span></span>
+                    <span class="font-body text-body-sm text-text-primary">Login ID: <span class="font-medium">admin</span> • Password: ••••••••</span>
+                  </div>
+                </div>
+              </div>`;
+          case 3: // Business Overview
+            return `
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-text-secondary block">Foundation Date</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary">N/A</span>
+                  </div>
+                  <span class="px-sm py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-text-secondary">Media: 0 Video • 0 Tech • 0 Team</span>
+                </div>
+                <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                  <span class="font-label text-label-sm text-text-secondary block">Mission &amp; Vision</span>
+                  <p class="font-body text-body-sm text-text-primary mt-0.5 leading-relaxed">Most SMBs don't run one marketing system — they run six disconnected ones. BranDigiOps brings strategy, content, campaigns, analytics, and lead capture into one intelligence layer that understands your revenue model and acts on it.</p>
+                </div>
+                <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                  <span class="font-label text-label-sm text-text-secondary block">Unique Aspects</span>
+                  <p class="font-body text-body-sm text-text-primary mt-0.5 leading-relaxed">BranDigiOps exists to give Indian SMBs the same calibre of growth intelligence that enterprise teams pay lakhs for — priced for how real businesses run.</p>
+                </div>
+              </div>`;
+          case 4: // Services / Products / Features
+            return `
+              <div class="flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-text-secondary">7 Extracted Offerings</span>
+                <div class="flex flex-wrap gap-xs">
+                  ${[
+                    'Digital Transformation Solutions',
+                    'End-to-End Platform Capabilities',
+                    'brandigiops',
+                    'End-to-End Marketing Services',
+                    'Social Media Marketing (SMM)',
+                    'Content Marketing Strategy',
+                    'Marketing Automation Services'
+                  ].map(s => `<span class="px-sm py-xs rounded-full bg-surface border border-border text-text-primary font-label text-label-sm">${s}</span>`).join('')}
+                </div>
+              </div>`;
+          case 5: // Pain Keywords
+            return `
+              <div class="flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-text-secondary">10 High-Intent Customer Pain Signals</span>
+                <div class="flex flex-wrap gap-xs">
+                  ${[
+                    'struggling with digital transformation',
+                    'frustrated with ineffective marketing strategies',
+                    'worried about social media engagement',
+                    'need better content marketing results',
+                    'confused about marketing automation tools',
+                    'launching a startup in bengaluru',
+                    'expanding business need digital solutions',
+                    'rebranding requires new marketing strategy',
+                    'digital marketing vs traditional marketing',
+                    'social media marketing agencies in bengaluru'
+                  ].map(k => `<span class="px-sm py-xs rounded-full bg-surface border border-primary/30 text-primary font-label text-label-sm">${k}</span>`).join('')}
+                </div>
+              </div>`;
+          case 6: // My Top 5 Competitors
+            return `
+              <div class="flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-text-secondary">Detected Competitor Domains</span>
+                <div class="flex flex-col gap-xs">
+                  ${[
+                    'https://www.webfx.com/',
+                    'https://smartsites.com'
+                  ].map(url => `
+                    <div class="bg-surface border border-border-subtle rounded-lg px-sm py-sm flex items-center justify-between gap-xs">
+                      <div class="flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 16px;">language</span>
+                        <span class="font-body text-body-sm font-medium text-primary">${url}</span>
+                      </div>
+                      <span class="font-label text-label-sm text-secondary">Tracked</span>
+                    </div>`).join('')}
+                </div>
+                <span class="font-label text-label-sm text-text-secondary">2 of 5 competitor slots populated from website scan.</span>
+              </div>`;
+          case 7: // Social Media Presence
+            return `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-xs">
+                ${[
+                  ['Instagram', 'instagram.com/brandigiops.marketing/', 'Business ID: 17841440268685763 • Access: Granted'],
+                  ['YouTube', '@BranDigiOpsMarketing', 'Connected • ID: UCJPR7_gW8p_QN48PLNfWqh'],
+                  ['LinkedIn', 'Satish Asapu / madhuri naidu', 'Connected • Access: Granted'],
+                  ['Facebook', 'facebook.com/BrandigiopsMarketing/', 'Page ID: 1066734963191069 • Access: Granted'],
+                  ['X (Twitter)', 'https://x.com/brandigiops', 'Status: Active'],
+                  ['Google Ads', 'Account ID: 2501331933', 'WhatsApp (Engage): Not Connected']
+                ].map(([net, handle, meta]) => `
+                  <div class="bg-surface border border-border-subtle rounded-lg p-xs px-sm flex flex-col gap-0.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-body text-body-sm font-semibold text-text-primary">${net}</span>
+                      <span class="font-label text-label-sm text-secondary">Detected</span>
+                    </div>
+                    <span class="font-body text-body-sm text-primary truncate">${handle}</span>
+                    <span class="font-label text-label-sm text-text-secondary truncate">${meta}</span>
+                  </div>`).join('')}
+              </div>`;
+          case 8: // Google My Business
+            return `
+              <div class="flex flex-col gap-sm">
+                <div class="grid grid-cols-2 gap-sm">
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">Location Name</span>
+                    <span class="font-body text-body-sm font-semibold text-text-primary">India</span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">Access</span>
+                    <span class="inline-block mt-0.5 px-sm py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm">Granted</span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">Business ID</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary">8740990601015432867</span>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">Place ID</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary truncate block">ChIJ6TSxTxARrjsR2Cq6oyhc6Uc</span>
+                  </div>
+                </div>
+                <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                  <span class="font-label text-label-sm text-text-secondary block">Service Hours</span>
+                  <span class="font-body text-body-sm text-text-primary block mt-0.5">Mon–Fri: 09:00 - 18:00 • Sat–Sun: 00:00 - 00:00</span>
+                </div>
+              </div>`;
+          case 9: // SEO Keywords & WatchDog
+            return `
+              <div class="flex flex-col gap-xs">
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block mb-1">Seed Keywords</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${['digital marketing services', 'growth marketing agency', 'digital operations services', 'digital strategy consulting', 'marketing automation tools', 'lead management systems', 'B2B digital marketing agency', 'Google Ads management', 'CRM automation services', 'business growth marketing']
+                      .map(kw => `<span class="px-2 py-0.5 rounded-full bg-surface border border-border-subtle font-label text-label-sm text-text-primary">${kw}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="pt-xs border-t border-border-subtle">
+                  <span class="font-label text-label-sm text-text-secondary block mb-1">Main Service Keywords</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${['full-service marketing agency', 'performance marketing agency', 'social media management services', 'brand engagement services', 'Instagram marketing services', 'AI-powered marketing automation']
+                      .map(kw => `<span class="px-2 py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-text-primary">${kw}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="pt-xs border-t border-border-subtle flex flex-wrap items-center justify-between gap-xs">
+                  <span class="font-label text-label-sm text-text-secondary">WatchDog: Frequency <strong class="text-text-primary">All Time</strong> • Regions <strong class="text-text-primary">Worldwide</strong></span>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm">10 WatchDog Keywords</span>
+                </div>
+              </div>`;
+          case 10: // Visual DNA & Voice DNA
+            return `
+              <div class="flex flex-col gap-sm">
+                <div class="grid grid-cols-2 gap-sm">
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block mb-xs">Scraped CSS Palette</span>
+                    <div class="flex items-center gap-xs">
+                      <span class="w-6 h-6 rounded-md border border-border" style="background-color:#630ED4" title="#630ED4"></span>
+                      <span class="w-6 h-6 rounded-md border border-border" style="background-color:#130D26" title="#130D26"></span>
+                      <span class="w-6 h-6 rounded-md border border-border" style="background-color:#006C4A" title="#006C4A"></span>
+                      <span class="w-6 h-6 rounded-md border border-border" style="background-color:#FDF7FF" title="#FDF7FF"></span>
+                    </div>
+                  </div>
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-text-secondary block">Detected Typography</span>
+                    <span class="font-body text-body-sm font-medium text-text-primary block mt-0.5">Space Grotesk + Plus Jakarta</span>
+                  </div>
+                </div>
+                <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                  <span class="font-label text-label-sm text-text-secondary block">Brand Voice Tone</span>
+                  <span class="font-body text-body-sm text-text-primary">Confident B2B • Data-backed, plain-spoken, growth-focused</span>
+                </div>
+              </div>`;
+          case 11: // Customer Persona
+          default:
+            return `
+              <div class="grid grid-cols-2 gap-sm">
+                ${[
+                  ['Segment 01', 'SaaS Founders &amp; CEOs', 'Pipeline velocity &amp; CAC'],
+                  ['Segment 02', 'VP Marketing / CMO', 'Multi-channel attribution'],
+                  ['Segment 03', 'Growth &amp; Demand Leads', 'Paid + organic scale'],
+                  ['Segment 04', 'D2C &amp; Tech Scale-ups', 'Automated SEO authority']
+                ].map(([seg, role, goal]) => `
+                  <div class="bg-surface border border-border-subtle rounded-lg p-sm">
+                    <span class="font-label text-label-sm text-primary block">${seg}</span>
+                    <span class="font-body text-body-sm font-semibold text-text-primary block">${role}</span>
+                    <span class="font-label text-label-sm text-text-secondary block">${goal}</span>
+                  </div>`).join('')}
+              </div>`;
+        }
+      }
+
+      let statuses = items.map(() => 'done');
+      let selectedIdx = 4;
+      let timer = null;
+
+      function renderScannedCard() {
+        const doneIndices = statuses.map((s, i) => (s === 'done' ? i : -1)).filter(i => i !== -1);
+        const prevBtn = document.getElementById('opt1-prev');
+        const nextBtn = document.getElementById('opt1-next');
+        const posEl = document.getElementById('opt1-card-pos');
+        const cardEl = document.getElementById('opt1-scanned-card');
+
+        if (doneIndices.length === 0) {
+          posEl.textContent = '0 / 0';
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          cardEl.innerHTML = `<div class="flex-1 border border-border-subtle border-dashed rounded-lg p-lg flex items-center justify-center text-center font-body text-body-sm text-text-secondary">Scanning first profile section...</div>`;
+          return;
+        }
+
+        if (!doneIndices.includes(selectedIdx)) {
+          selectedIdx = doneIndices[doneIndices.length - 1];
+        }
+        const posInDone = doneIndices.indexOf(selectedIdx);
+
+        posEl.textContent = `${posInDone + 1} / ${doneIndices.length}`;
+        prevBtn.disabled = posInDone === 0;
+        nextBtn.disabled = posInDone >= doneIndices.length - 1;
+
+        cardEl.innerHTML = `
+          <div class="flex-1 border border-primary/40 bg-surface-dim rounded-lg p-md flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm pb-xs border-b border-border-subtle">
+              <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-secondary" style="font-size: 18px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                <span class="font-headline text-title-lg text-text-primary">${items[selectedIdx]}</span>
+              </div>
+              <span class="px-sm py-0.5 rounded-full bg-surface border border-border font-label text-label-sm text-primary">Section ${selectedIdx + 1} of 12</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              ${renderSectionBody(selectedIdx)}
+            </div>
+          </div>`;
+      }
+
+      function render() {
+        const done = statuses.filter(s => s === 'done').length;
+        const loadingIdx = statuses.indexOf('loading');
+        document.getElementById('opt1-badge').textContent = `${done} / ${items.length}`;
+        document.getElementById('opt1-bar').style.width = Math.round((done / items.length) * 100) + '%';
+        document.getElementById('opt1-status-text').textContent = done === items.length ? 'All 12 cards ready' : 'Populating cards...';
+        document.getElementById('opt1-extracting-card').classList.toggle('hidden', loadingIdx === -1);
+        if (loadingIdx !== -1) {
+          document.getElementById('opt1-extracting-title').textContent = items[loadingIdx];
+        }
+        const queued = items.filter((_, i) => statuses[i] === 'queued');
+        document.getElementById('opt1-queued-text').textContent = queued.length
+          ? `Queued (${queued.length}): ${queued.join(', ')}`
+          : 'All 12 sections extracted and ready. Use Prev / Next or click any item on the left.';
+
+        document.getElementById('opt1-list').innerHTML = items.map((name, idx) => {
+          const st = statuses[idx];
+          const isViewed = st === 'done' && idx === selectedIdx;
+          let rowCls = 'bg-surface border-border-subtle text-text-secondary';
+          let icon = '<span class="w-4 h-4 rounded-full border-2 border-border shrink-0"></span>';
+          if (st === 'loading') {
+            rowCls = 'bg-surface-container border-primary text-text-primary';
+            icon = `<svg class="w-4 h-4 text-primary loader-spin shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9" class="opacity-25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg>`;
+          } else if (st === 'done') {
+            rowCls = isViewed
+              ? 'bg-surface-container border-primary text-text-primary cursor-pointer'
+              : 'bg-surface border-secondary/30 text-text-primary hover:bg-surface-container cursor-pointer';
+            icon = `<span class="material-symbols-outlined text-secondary shrink-0" style="font-size: 18px; font-variation-settings: 'FILL' 1;">check_circle</span>`;
+          }
+          const clickAttr = st === 'done' ? `data-jump-idx="${idx}"` : '';
+          return `<div ${clickAttr} class="flex items-center justify-between gap-sm px-sm py-xs rounded-lg border ${rowCls} transition-colors"><span class="font-body text-body-sm">${name}</span>${icon}</div>`;
+        }).join('');
+
+        document.querySelectorAll('[data-jump-idx]').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedIdx = Number(el.getAttribute('data-jump-idx'));
+            render();
+          });
+        });
+
+        renderScannedCard();
+      }
+
+      document.getElementById('opt1-prev').addEventListener('click', () => {
+        const doneIndices = statuses.map((s, i) => (s === 'done' ? i : -1)).filter(i => i !== -1);
+        const pos = doneIndices.indexOf(selectedIdx);
+        if (pos > 0) {
+          selectedIdx = doneIndices[pos - 1];
+          render();
+        }
+      });
+
+      document.getElementById('opt1-next').addEventListener('click', () => {
+        const doneIndices = statuses.map((s, i) => (s === 'done' ? i : -1)).filter(i => i !== -1);
+        const pos = doneIndices.indexOf(selectedIdx);
+        if (pos !== -1 && pos < doneIndices.length - 1) {
+          selectedIdx = doneIndices[pos + 1];
+          render();
+        }
+      });
+
+      document.getElementById('opt1-replay').addEventListener('click', () => {
+        if (timer) clearInterval(timer);
+        let idx = 0;
+        selectedIdx = 0;
+        statuses = items.map((_, i) => (i === 0 ? 'loading' : 'queued'));
+        render();
+        timer = setInterval(() => {
+          statuses[idx] = 'done';
+          selectedIdx = idx;
+          idx++;
+          if (idx < items.length) {
+            statuses[idx] = 'loading';
+            render();
+          } else {
+            clearInterval(timer);
+            render();
+          }
+        }, 420);
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
