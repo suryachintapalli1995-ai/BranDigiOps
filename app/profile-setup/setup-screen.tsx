@@ -365,8 +365,8 @@ export function ProfileSetup({ website }: { website: string }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-4 md:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-4 md:h-[calc(100dvh-3.5rem)] md:gap-3 md:overflow-hidden md:p-4">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-headline text-headline-sm text-text-primary">Generating your Brand Profile</h1>
           <p className="font-body text-body-sm text-text-secondary">
@@ -395,8 +395,8 @@ export function ProfileSetup({ website }: { website: string }) {
           ) : null}
         </div>
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-12">
-        <section className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 shadow-sm lg:col-span-5">
+      <div className="grid items-start gap-4 md:min-h-0 md:flex-1 md:grid-rows-2 md:gap-3 md:overflow-hidden lg:grid-cols-12 lg:grid-rows-1">
+        <section className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 shadow-sm md:min-h-0 md:overflow-hidden lg:col-span-5">
           <div className="flex items-center justify-between">
             <span className="font-headline text-title-lg">Extraction Queue</span>
             <span className="rounded-full bg-surface-container px-2 py-0.5 font-label text-label-sm text-primary">
@@ -406,7 +406,7 @@ export function ProfileSetup({ website }: { website: string }) {
           <div className="h-1.5 overflow-hidden rounded-full bg-surface-container">
             <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${(done / TITLES.length) * 100}%` }} />
           </div>
-          <ol className="flex flex-col gap-1 pt-1">
+          <ol className="flex flex-col gap-1 overflow-y-auto pt-1 md:min-h-0 md:flex-1">
             {TITLES.map((title, index) => {
               const state = index < done ? "done" : index === done ? "active" : "wait";
               return (
@@ -429,8 +429,8 @@ export function ProfileSetup({ website }: { website: string }) {
             })}
           </ol>
         </section>
-        <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+        <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm md:min-h-0 md:overflow-hidden lg:col-span-7">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
             <span className="flex items-center gap-2 font-headline text-title-lg">
               <Icon name="preview" className="text-primary" />
               Live Profile Preview
@@ -459,6 +459,7 @@ export function ProfileSetup({ website }: { website: string }) {
               </button>
             </span>
           </div>
+          <div className="md:min-h-0 md:flex-1 md:overflow-y-auto">
           {shownIndex < 0 ? (
             <p className="rounded-lg border border-dashed border-border-subtle p-6 text-center font-body text-body-sm text-text-secondary">Scanning first profile section...</p>
           ) : (
@@ -475,8 +476,9 @@ export function ProfileSetup({ website }: { website: string }) {
               </div>
             </article>
           )}
+          </div>
           {nextTitle ? (
-            <div className="flex items-center justify-between rounded-lg border border-primary/40 bg-surface-container p-3">
+            <div className="flex shrink-0 items-center justify-between rounded-lg border border-primary/40 bg-surface-container p-3">
               <p>
                 <span className="block font-label text-label-sm text-primary">Extracting Next</span>
                 <span className="text-sm">{nextTitle}</span>

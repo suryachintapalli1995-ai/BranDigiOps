@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { readStore } from "@/lib/session";
 import { ProfileScreen } from "./profile-screen";
 
-export const metadata = { title: "My Profile" };
+export const metadata = { title: "My Brand Profile" };
 
 export default async function ProfilePage() {
   const store = await readStore();

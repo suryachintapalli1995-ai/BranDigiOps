@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { signOut } from "@/lib/account-actions";
 import { BrandProfile } from "./brand-profile";
+import { AgentTrace, SettingsPanel } from "./settings-panel";
 
 // dover-gain-efficient: profile edits stay in this component until a profile API exists
 
@@ -85,6 +86,7 @@ function initials(name: string) {
 
 export function ProfileScreen() {
   const [paused, setPaused] = useState(false);
+  const [section, setSection] = useState("primary");
   const [toast, setToast] = useState("");
   const [profileOpen, setProfileOpen] = useState(false);
   const [businessOpen, setBusinessOpen] = useState(false);
@@ -198,7 +200,7 @@ export function ProfileScreen() {
           <nav className="hidden items-center gap-4 text-sm md:flex">
             <span className="font-medium text-white/75">Fintech Q3 ABM</span>
             <span className="text-white/30">/</span>
-            <span className="border-b-2 border-primary-container pb-1 font-semibold text-inverse-primary">My Profile</span>
+            <span className="border-b-2 border-primary-container pb-1 font-semibold text-inverse-primary">My Brand Profile</span>
           </nav>
         </div>
         <div className="flex items-center gap-2 md:gap-3">
@@ -250,7 +252,7 @@ export function ProfileScreen() {
       <div className="flex items-center justify-between border-b border-outline-variant bg-surface-lowest px-4 py-2 md:hidden">
         <p className="text-sm">
           <span className="text-xs text-on-surface-variant">Account: </span>
-          <span className="font-semibold text-primary">My Profile & Users</span>
+          <span className="font-semibold text-primary">My Brand Profile</span>
         </p>
         <span className="rounded-full bg-secondary-container px-2 py-0.5 text-xs text-on-secondary-container">Growth Pro</span>
       </div>
@@ -286,31 +288,64 @@ export function ProfileScreen() {
             <span
               aria-current="page"
               className="group relative flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary-fixed text-primary"
-              title="My Profile & Users"
+              title="My Brand Profile"
             >
               <Icon name="manage_accounts" filled />
               <span className="pointer-events-none absolute left-full z-30 ml-2.5 whitespace-nowrap rounded-lg bg-inverse-surface px-2.5 py-1 text-xs text-inverse-on-surface opacity-0 shadow-md group-hover:opacity-100">
-                My Profile & Users
+                My Brand Profile
               </span>
             </span>
           </div>
         </aside>
 
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 p-4 pb-24 md:gap-6 md:p-6 md:pb-8 lg:p-8">
+        <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
+        <main className="flex min-w-0 flex-1 flex-col gap-5 p-4 pb-8 md:gap-6 md:p-6 lg:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-headline text-[22px] font-semibold leading-7 text-on-surface">My Profile</h1>
+              <h1 className="font-headline text-headline-md font-semibold text-on-surface">My Brand Profile</h1>
               <p className="mt-0.5 text-sm text-on-surface-variant">
-                Manage your account, subscription plan, business details, and team access.
+                Unified workspace for brand identity, subscription, team access, AI brand intelligence, and channel credentials.
               </p>
             </div>
-            {toast ? (
-              <p className="inline-flex items-center gap-2 rounded-xl border border-secondary/20 bg-secondary-container px-3.5 py-2 text-sm font-medium text-on-secondary-container">
-                <Icon name="check_circle" size={18} />
-                {toast}
-              </p>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              {toast ? (
+                <p className="inline-flex items-center gap-2 rounded-xl border border-secondary/20 bg-secondary-container px-3 py-1.5 text-sm font-medium text-on-secondary-container">
+                  <Icon name="check_circle" size={16} />
+                  {toast}
+                </p>
+              ) : null}
+              <nav aria-label="Section navigation" className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-outline-variant/80 bg-surface-container p-1">
+                {[
+                  ["primary", "Primary & Users", "#section-primary"],
+                  ["brand", "Rich Brand Profile", "#ai-brand-intelligence"],
+                  ["settings", "My Settings", "#section-settings"],
+                ].map(([id, label, href]) => (
+                  <a
+                    key={id}
+                    href={href}
+                    className={`rounded-lg px-3 py-1.5 text-xs ${section === id ? "bg-primary text-on-primary" : "text-on-surface-variant hover:bg-surface-lowest hover:text-on-surface"}`}
+                    onClick={() => setSection(id)}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </div>
+
+          <section id="section-primary" className="flex scroll-mt-20 flex-col gap-6 rounded-xl border border-outline-variant bg-surface-lowest p-4 shadow-sm md:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/70 pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-fixed text-primary">
+                  <Icon name="verified_user" filled size={20} />
+                </span>
+                <div>
+                  <h2 className="font-headline text-lg font-semibold">Primary Workspace & Brand Hub</h2>
+                  <p className="text-sm text-on-surface-variant">Primary owner, subscription and upgrades, basic business info, and team access in one place.</p>
+                </div>
+              </div>
+              <span className="rounded-full bg-secondary-container px-2.5 py-1 text-xs text-on-secondary-container">Workspace Active</span>
+            </div>
 
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <section className="flex flex-col gap-5 rounded-xl border border-outline-variant bg-surface-lowest p-4 shadow-sm md:p-6 lg:col-span-5">
@@ -510,25 +545,23 @@ export function ProfileScreen() {
             </section>
           </div>
 
-          <BrandProfile onEdit={(section) => setToast(`${section} saved`)} />
-
-          <section className="flex flex-col gap-5 rounded-xl border border-outline-variant bg-surface-lowest p-4 shadow-sm md:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-4 border-t border-outline-variant/70 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <Icon className="text-primary" name="group" size={22} />
-                  <h2 className="font-headline text-lg font-semibold">My Users</h2>
+                <div className="flex items-center gap-2">
+                  <Icon className="text-primary" name="group" size={20} />
+                  <h3 className="text-sm font-semibold">My Users Management</h3>
                   <span className="rounded-full bg-surface-container px-2.5 py-0.5 font-mono text-xs text-on-surface-variant">
                     {users.length} of 10 seats
                   </span>
                 </div>
                 <p className="mt-0.5 text-sm text-on-surface-variant">
-                  Invite team members by email ID. They verify their email and set their own password on first sign-in.
+                  Add, modify, or delete team members synced with your subscription seats.
                 </p>
               </div>
               <button className={`${solid} inline-flex items-center gap-1.5 py-2`} type="button" onClick={() => setInviteOpen((open) => !open)}>
-                <Icon name="person_add" size={18} />
-                Invite User
+                <Icon name="person_add" size={16} />
+                Add / Invite User
               </button>
             </div>
 
@@ -681,8 +714,14 @@ export function ProfileScreen() {
                 ),
               )}
             </div>
+          </div>
           </section>
+
+          <BrandProfile onSaved={(name) => setToast(`${name} saved`)} />
+          <SettingsPanel onSaved={setToast} />
         </main>
+        <AgentTrace />
+        </div>
       </div>
 
       <nav aria-label="Mobile Primary Navigation" className="fixed bottom-0 left-0 right-0 z-20 grid grid-cols-5 gap-1 border-t border-outline-variant bg-surface-lowest px-2 py-1.5 md:hidden">

@@ -14,7 +14,7 @@ export default async function ProfileSetupPage() {
   const website = user.website ? (user.website.startsWith("http") ? user.website : `https://${user.website}`) : "";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-background md:h-dvh md:overflow-hidden">
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/20 bg-brand-header px-4 text-on-primary md:px-6">
         <Link href="/profile" aria-label="BranDigiOps">
           <img src="/logo.png" alt="" className="h-12 w-auto object-contain" />
