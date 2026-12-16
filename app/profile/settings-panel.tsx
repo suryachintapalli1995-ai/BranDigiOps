@@ -232,6 +232,7 @@ export function SettingsPanel({ onSaved }: { onSaved: (message: string) => void 
 }
 
 export function AgentTrace() {
+  const [open, setOpen] = useState(true);
   const [filter, setFilter] = useState("All");
   const [items, setItems] = useState(TRACES);
 
@@ -248,14 +249,27 @@ export function AgentTrace() {
   const shown = items.filter((item) => filter === "All" || item.agent === filter);
 
   return (
-    <aside className="flex w-full shrink-0 flex-col border-t border-outline-variant bg-surface-lowest pb-24 xl:sticky xl:top-14 xl:h-[calc(100vh-3.5rem)] xl:w-96 xl:border-l xl:border-t-0 xl:pb-0">
-      <div className="flex items-center justify-between border-b border-outline-variant p-4">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
+    <aside className={`flex w-full shrink-0 flex-col border-t border-outline-variant bg-surface-lowest pb-24 xl:sticky xl:top-14 xl:h-[calc(100vh-3.5rem)] xl:border-l xl:border-t-0 xl:pb-0 ${open ? "xl:w-96" : "xl:w-14"}`}>
+      <div className={`flex items-center justify-between border-b border-outline-variant p-4 ${open ? "" : "xl:justify-center"}`}>
+        <h2 className={`flex items-center gap-2 text-sm font-semibold ${open ? "" : "xl:hidden"}`}>
           <Icon name="psychology" className="icon-filled text-primary" />
           AI Agent & Live Trace
         </h2>
-        <span className="rounded-full bg-primary-fixed px-2 py-0.5 text-xs text-primary">Live</span>
+        <span className="flex items-center gap-2">
+          {open ? <span className="rounded-full bg-primary-fixed px-2 py-0.5 text-xs text-primary">Live</span> : null}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? "Collapse AI pane" : "Expand AI pane"}
+            className="rounded-lg p-1 text-on-surface-variant hover:bg-surface-low hover:text-primary"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <Icon name={open ? "right_panel_close" : "psychology"} size={20} />
+          </button>
+        </span>
       </div>
+      {open ? (
+      <>
       <div className="flex items-center gap-1.5 border-b border-outline-variant px-4 pb-2 pt-3" role="tablist">
         {["All", "Brand", "Settings", "Team"].map((name) => (
           <button
@@ -303,6 +317,8 @@ export function AgentTrace() {
           </button>
         </div>
       </form>
+      </>
+      ) : null}
     </aside>
   );
 }
